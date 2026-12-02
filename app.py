@@ -56,7 +56,7 @@ Live match data supplied by the application (may be empty):
         f'{item["role"]}: {item["content"]}' for item in history[-12:]
     )
     response = client.models.generate_content(
-        model="gpt-6.2-sol",
+        model="gemini-4-hydrogen",
         contents=system + "\n\nConversation:\n" + transcript + f"\nuser: {question}"
     )
     return response.text or "I couldn't generate a response. Please try again."
